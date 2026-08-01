@@ -1,0 +1,65 @@
+
+<div class="w-full h-full grid grid-cols-2">
+  <div class="w-full h-full flex flex-col">
+    <div class="px-10 pt-20">
+      <h1
+        class="xl:text-3xl md:text-2xl sm:text-sm font-bold text-title-primary"
+      >
+        ¡Ya casi términamos!
+      </h1>
+      <p class="mt-1 xl:text-2xl md:text-xl sm:text-md text-sub-title">
+        Revisa la información, y completa lo solicitado.
+      </p>
+    </div>
+    <div class="flex flex-1 items-center justify-center px-10 py-8">
+      <div
+        class="flex h-[450px] w-full max-w-[320px] flex-col items-center justify-between rounded-4xl bg-card-register px-5 py-8"
+      >
+        <h2 class="mb-6 text-xl font-normal text-black">Imagen perfil</h2>
+        <div
+          class="mb-8 flex h-40 w-40 items-center justify-center overflow-hidden rounded-full border-8 border-white bg-slate-100"
+        >
+          <i class="pi pi-user text-[#9BB8D3]" style="font-size: 7rem"></i>
+        </div>
+
+        <label
+          for="profileImage"
+          class="flex w-full cursor-pointer items-center justify-between rounded-md border border-dashed border-sky-300 bg-white px-4 py-4 text-xs text-sky-500 transition hover:bg-sky-50"
+        >
+          <span class="text-title-primary">Adjunta una foto</span>
+          <i class="pi pi-cloud-upload text-title-primary"></i>
+        </label>
+
+        <input
+          id="profileImage"
+          type="file"
+          accept="image/png,image/jpeg,image/webp"
+          class="hidden"
+        />
+      </div>
+    </div>
+  </div>
+  <div class="w-full h-full flex items-center justify-center ">
+    <div class="flex flex-col items-center justify-center w-full h-full mx-10">
+      <div class="w-full">
+        <h2 class="text-2xl text-title-primary">Pokémon</h2>
+        <p class="text-sm text-sub-title">
+            Selecciona 3 Pokémon para que sean parte de tu equipo
+        </p>
+      </div>
+      <div class="w-full flex flex-col mt-5 bg-emerald-200">
+        <div class="flex flex-col gap-2 my-2 ">
+            <div class="w-full">
+            <p-iconfield class="w-full">
+                <p-inputicon styleClass="pi pi-search" style="color: #185A7D"/>
+                <input type="text" pInputText placeholder="Buscar por índice, nombre..." class="w-full pokemon-search-input"/>
+            </p-iconfield>
+        </div>
+        <div class="bg-olive-600">
+            
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

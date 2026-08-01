@@ -1,0 +1,19 @@
+:host ::ng-deep .p-autocomplete {
+  --p-autocomplete-option-color: #17618a;
+  --p-autocomplete-option-focus-color: #17618a;
+  --p-autocomplete-option-selected-color: #17618a;
+  --p-autocomplete-option-selected-focus-color: #17618a;
+
+  --p-autocomplete-option-focus-background: #E7EFF5;
+  --p-autocomplete-option-selected-background: #ffffff;
+  --p-autocomplete-option-selected-focus-background: #ffffff;
+}
+
+:host ::ng-deep .p-autocomplete-option {
+  color: #17618a;
+  border-bottom: 1px solid #bfd5e5;
+}
+
+:host ::ng-deep .p-autocomplete-option:last-child {
+  border-bottom: none;
+}
