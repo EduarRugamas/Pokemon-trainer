@@ -17,7 +17,7 @@ Aplicación desarrollada con Angular 19 que permite gestionar el perfil de un en
 
 Antes de ejecutar el proyecto asegúrate de tener instalado:
 
-- Node.js 20 o superior
+- Node.js 22 o superior
 - npm 10 o superior
 - Angular CLI
 
@@ -40,13 +40,13 @@ npm install -g @angular/cli
 # Clonar el proyecto
 
 ```bash
-git clone <URL_DEL_REPOSITORIO>
+git clone https://github.com/EduarRugamas/Pokemon-trainer.git
 ```
 
 Entrar al proyecto:
 
 ```bash
-cd pokemon-trainer-app
+cd pokemon-trainer
 ```
 
 ---
@@ -78,14 +78,16 @@ environment.ts
 environment.development.ts
 ```
 
-Si la aplicación consume una API, configura la URL correspondiente en el archivo del entorno.
+La aplicación consume una API, configura la URL correspondiente en el archivo del entorno.
 
 Ejemplo:
 
 ```ts
 export const environment = {
-  production: false,
-  apiUrl: 'http://localhost:8080/api/v1'
+    production: true,
+    urlBase: 'https://pokeapi.co/api',
+    apiVersion: 'v2',
+    apiPrefix: 'pokemon'
 };
 ```
 
@@ -133,12 +135,13 @@ dist/
 src/
 │
 ├── app/
-│   ├── core/
-│   ├── shared/
 │   ├── pages/
-│   ├── services/
-│   ├── models/
 │   └── components/
+│   ├── wrapper/
+│       ├── guard/
+│       ├── interfaces/
+│       ├── services/
+│       ├── store/  
 │
 ├── assets/
 ├── environments/
