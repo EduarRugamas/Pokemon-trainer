@@ -28,6 +28,27 @@ export class LocalstorageService {
     }
   }
 
+    actualizar<T extends object>(key: string, changes: Partial<T>): void {
+
+
+    const current = this.obtener<T>(key);
+
+
+    if (!current) {
+      console.warn(`No existe información almacenada para la clave "${key}"`);
+      return;
+    }
+
+    const updated = {
+      ...current,
+      ...changes
+    };
+
+
+    this.guardar(key, updated);
+
+  }
+
   eliminar(key: string): void {
     localStorage.removeItem(key);
   }

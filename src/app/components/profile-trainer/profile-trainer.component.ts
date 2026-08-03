@@ -39,6 +39,8 @@ export class ProfileTrainerComponent {
 
   readonly suggetions: suggestion[] = SUGGESTIONS;
   pasatiemposFiltrados: suggestion[] = [];
+  fotoPerfil: string | null = null;
+  nombreFoto: string | null = null;
 
   formRegister = this.formBuilder.group({
       nombre: ['', [Validators.required]],
@@ -80,6 +82,37 @@ export class ProfileTrainerComponent {
       : this.formRegister.controls.numeroCarnet;
   }
 
+  public seleccionarImagen(event: Event): void {
+
+  const input = event.target as HTMLInputElement;
+
+  if (!input.files?.length) {
+    return;
+  }
+
+  const file = input.files[0];
+
+  if (!file.type.startsWith('image/')) {
+    return;
+  }
+
+  if (file.size > 2 * 1024 * 1024) {
+    console.warn('La imagen supera los 2 MB.');
+    return;
+  }
+
+  this.nombreFoto = file.name;
+
+  const reader = new FileReader();
+
+  reader.onload = () => {
+    this.fotoPerfil = reader.result as string;
+  };
+
+  reader.readAsDataURL(file);
+
+}
+
   public guardarPerfilTrainer(): void {
     if (this.formRegister.invalid) {
       this.formRegister.markAllAsTouched();
@@ -95,6 +128,7 @@ export class ProfileTrainerComponent {
       fechaCumple: parseoFecha,
       esMayorEdad: this.formRegister.controls.esMayorEdad.value,
       numeroCarnet:  this.formRegister.controls.numeroCarnet.value,
+      fotoPerfil: this.fotoPerfil,
       numeroDui: this.formRegister.controls.numeroDui.value,
     };
 
@@ -103,9 +137,21 @@ export class ProfileTrainerComponent {
     this.routing.navigate(['register/pokemon']);
 
     console.log("Perfil Trainer: ", perfilTrainer);
-    
-
+  
   }
+
+  public eliminarFoto(): void {
+
+  this.fotoPerfil = null;
+  this.nombreFoto = null;
+
+  const input = document.getElementById('profileImage') as HTMLInputElement;
+
+  if (input) {
+    input.value = '';
+  }
+
+}
 
   private actualizarDocumento(esMayorEdad: boolean): void {
       const duiControl = this.formRegister.controls.numeroDui;
@@ -127,7 +173,6 @@ export class ProfileTrainerComponent {
       duiControl.updateValueAndValidity();
       carnetControl.updateValueAndValidity();
   }
-
 
 
   private formatearFecha(fecha: Date): string {

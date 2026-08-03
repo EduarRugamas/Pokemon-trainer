@@ -14,3 +14,15 @@
   color: #9c9c9c;
   opacity: 1;
 }
+
+.pokemon-viewport{
+    height: 400px;  
+    width:100%;
+}
+
+.pokemon-row {
+    height: 160px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}

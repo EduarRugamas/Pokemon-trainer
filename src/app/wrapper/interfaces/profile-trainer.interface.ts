@@ -1,4 +1,5 @@
 import { suggestion } from './item.sugeretions';
+import { Pokemon } from './pokemon.interface';
 
 export interface TrainerProfile {
   nombre: string | null;
@@ -7,4 +8,6 @@ export interface TrainerProfile {
   esMayorEdad: boolean;
   numeroCarnet: string | null;
   numeroDui: string | null;
+  fotoPerfil: string | null;
+  pokemonTeam?: Pokemon[];
 }

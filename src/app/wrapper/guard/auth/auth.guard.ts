@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 
 import { LocalstorageService } from '../../services/localstorage.service';
 import { NotificationService } from '../../services/notification.service';
+import { TrainerProfile } from '../../interfaces/profile-trainer.interface';
 
 export const authGuard: CanActivateFn = (route, state) => {
 
@@ -15,25 +16,64 @@ export const authGuard: CanActivateFn = (route, state) => {
   const existePerfil = localService.existe('ProfileTrainer');
   const estaEnRegistro = state.url.startsWith('/register/trainer');
 
-  if (existePerfil) {
-    console.log('Perfil existente');
+  const profile = localService.obtener<TrainerProfile>('ProfileTrainer');
 
-    if (estaEnRegistro) {
-      return router.createUrlTree(['/poke-home']);
+  const currentUrl = state.url;
+
+  // No existe perfil
+  if (!profile) {
+
+    if (currentUrl === '/register/trainer') {
+      return true;
     }
 
-    return true;
+    return router.createUrlTree([
+      '/register/trainer'
+    ]);
+
   }
 
-  console.log('Perfil no registrado');
+  const hasTeam = profile.pokemonTeam?.length === 3;
 
-  if (estaEnRegistro) {
-    return true;
+  switch (currentUrl) {
+
+    case '/register/trainer':
+
+      return router.createUrlTree([
+        hasTeam
+          ? '/poke-home'
+          : '/register/pokemon'
+      ]);
+
+
+    case '/register/pokemon':
+
+      if (hasTeam) {
+
+        return router.createUrlTree([
+          '/poke-home'
+        ]);
+
+      }
+
+      return true;
+
+
+    case '/poke-home':
+
+      if (!hasTeam) {
+
+        return router.createUrlTree([
+          '/register/pokemon'
+        ]);
+
+      }
+
+      return true;
+
+
+    default:
+      return true;
+
   }
-
-  notiService.toastWarning(
-    'No te encuentras registrado como entrenador Pokémon'
-  );
-
-  return router.createUrlTree(['/register/trainer']);
 };

@@ -5,7 +5,7 @@ export interface PokemonGeneration {
     types: typePokemon[];
 }
 
-interface Pokemon {
+export interface Pokemon {
     id: number;
     name: string,
     pokemon_img: string

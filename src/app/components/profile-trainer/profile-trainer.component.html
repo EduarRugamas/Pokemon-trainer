@@ -1,9 +1,7 @@
 <div class="w-full h-full grid grid-cols-2">
   <div class="w-full h-full flex flex-col">
     <div class="px-10 pt-20">
-      <h1
-        class="xl:text-3xl md:text-2xl sm:text-sm font-bold text-title-primary"
-      >
+      <h1 class="xl:text-3xl md:text-2xl sm:text-sm font-bold text-title-primary">
         ¡Hola! Configuremos tu perfil
       </h1>
       <p class="mt-1 xl:text-2xl md:text-xl sm:text-md text-sub-title">
@@ -12,29 +10,60 @@
     </div>
     <div class="flex flex-1 items-center justify-center px-10 py-8">
       <div
-        class="flex h-[450px] w-full max-w-[320px] flex-col items-center justify-between rounded-4xl bg-card-register px-5 py-8"
-      >
+        class="flex h-[450px] w-full max-w-[320px] flex-col items-center justify-between rounded-4xl bg-card-register px-5 py-8">
         <h2 class="mb-6 text-xl font-normal text-black">Imagen perfil</h2>
         <div
-          class="mb-8 flex h-40 w-40 items-center justify-center overflow-hidden rounded-full border-8 border-white bg-slate-100"
-        >
+          class="mb-8 flex h-40 w-40 items-center justify-center overflow-hidden rounded-full border-8 border-white bg-slate-100">
+          @if (fotoPerfil) {
+
+          <img [src]="fotoPerfil" alt="Foto de perfil" class="h-full w-full object-cover" />
+
+          } @else {
+
           <i class="pi pi-user text-[#9BB8D3]" style="font-size: 7rem"></i>
+
+          }
+
         </div>
 
-        <label
-          for="profileImage"
-          class="flex w-full cursor-pointer items-center justify-between rounded-md border border-dashed border-sky-300 bg-white px-4 py-4 text-xs text-sky-500 transition hover:bg-sky-50"
-        >
-          <span class="text-title-primary">Adjunta una foto</span>
-          <i class="pi pi-cloud-upload text-title-primary"></i>
+        <label for="profileImage"
+          class="flex w-full cursor-pointer items-center justify-between rounded-md border border-dashed border-sky-300 bg-white px-4 py-4 text-xs text-sky-500 transition hover:bg-sky-50">
+          @if (!nombreFoto) {
+
+          <label for="profileImage" class="flex w-full cursor-pointer items-center justify-between">
+            <span class="text-sm text-title-primary">
+              Adjunta una foto
+            </span>
+
+            <i class="pi pi-cloud-upload text-title-primary"></i>
+          </label>
+
+          } @else {
+
+          <div class="flex w-full items-center justify-between">
+
+            <div class="flex items-center gap-2 overflow-hidden">
+
+              <i class="pi pi-image text-title-primary"></i>
+
+              <span class="truncate text-sm text-title-primary" [title]="nombreFoto">
+                {{ nombreFoto }}
+              </span>
+
+            </div>
+
+            <button type="button" (click)="eliminarFoto()"
+              class="cursor-pointer text-red-500 transition hover:text-red-700">
+              <i class="pi pi-trash"></i>
+            </button>
+
+          </div>
+
+          }
         </label>
 
-        <input
-          id="profileImage"
-          type="file"
-          accept="image/png,image/jpeg,image/webp"
-          class="hidden"
-        />
+        <input id="profileImage" type="file" accept="image/png,image/jpeg,image/webp" class="hidden"
+          (change)="seleccionarImagen($event)" />
       </div>
     </div>
   </div>
@@ -48,40 +77,43 @@
       </div>
       <div class="w-full flex gap-5 mt-5">
         <form class="w-full flex flex-col gap-5" [formGroup]="formRegister">
-            <div>
-                <p-floatlabel variant="on">
-                    <input formControlName="nombre" pInputText id="nombre" autocomplete="off" class="w-full" />
-                    <label for="nombre">Nombre *</label>
-                </p-floatlabel>
-                @if (formRegister.controls.nombre.invalid && formRegister.controls.nombre.touched) {
-                    <small class="text-sm text-red-500">
-                        El nombre es obligatorio.
-                    </small>
-                }
-            </div>
-          
+          <div>
+            <p-floatlabel variant="on">
+              <input formControlName="nombre" pInputText id="nombre" autocomplete="off" class="w-full" />
+              <label for="nombre">Nombre *</label>
+            </p-floatlabel>
+            @if (formRegister.controls.nombre.invalid && formRegister.controls.nombre.touched) {
+            <small class="text-sm text-red-500">
+              El nombre es obligatorio.
+            </small>
+            }
+          </div>
+
 
           <div>
             <p-floatlabel variant="on">
-                <p-autocomplete formControlName="pasatiempoFavorito" [suggestions]="pasatiemposFiltrados" optionLabel="name" optionValue="name" (completeMethod)="buscarPasatiempos($event)" inputId="pasatiempo_favorito" fluid></p-autocomplete>
-                <label for="pasatiempo_favorito">Pasatiempo favorito</label>
+              <p-autocomplete formControlName="pasatiempoFavorito" [suggestions]="pasatiemposFiltrados"
+                optionLabel="name" optionValue="name" (completeMethod)="buscarPasatiempos($event)"
+                inputId="pasatiempo_favorito" fluid></p-autocomplete>
+              <label for="pasatiempo_favorito">Pasatiempo favorito</label>
             </p-floatlabel>
 
             @if (formRegister.controls.pasatiempoFavorito.invalid && formRegister.controls.pasatiempoFavorito.touched) {
-                <small class="text-sm text-red-500">
-                    El pasatiempo es obligatorio.
-                </small>
+            <small class="text-sm text-red-500">
+              El pasatiempo es obligatorio.
+            </small>
             }
           </div>
           <div>
             <p-floatlabel variant="on">
-                <p-datepicker formControlName="fechaNacimiento" inputId="fechaNacimiento" dateFormat="dd/M/yy" appendTo="body" showIcon iconDisplay="input" fluid/>
-                <label for="fechaNacimiento">Cumpleaños *</label>
+              <p-datepicker formControlName="fechaNacimiento" inputId="fechaNacimiento" dateFormat="dd/M/yy"
+                appendTo="body" showIcon iconDisplay="input" fluid />
+              <label for="fechaNacimiento">Cumpleaños *</label>
             </p-floatlabel>
             @if (formRegister.controls.fechaNacimiento.invalid && formRegister.controls.fechaNacimiento.touched) {
-                <small class="text-sm text-red-500">
-                    El cumpleaños es obligatorio.
-                </small>
+            <small class="text-sm text-red-500">
+              El cumpleaños es obligatorio.
+            </small>
             }
           </div>
           <div class="flex gap-5 justify-end ">
@@ -90,26 +122,29 @@
           </div>
           <div class="w-full">
             @if (esMayorEdad) {
-                <div>
-                    <p-floatlabel variant="on" class="w-full">
-                        <p-inputmask inputId="numeroDui" [formControl]="formRegister.controls.numeroDui" mask="99999999-9"  slotChar="########-#" styleClass="w-full"/>
-                        <label for="numeroDui">DUI *</label>
-                    </p-floatlabel>
-                    @if (formRegister.controls.numeroDui.invalid && formRegister.controls.numeroDui.touched) {
-                        <small class="text-sm text-red-500">
-                            El DUI es obligatorio.
-                        </small>
-                    }
-                </div>
+            <div>
+              <p-floatlabel variant="on" class="w-full">
+                <p-inputmask inputId="numeroDui" [formControl]="formRegister.controls.numeroDui" mask="99999999-9"
+                  slotChar="########-#" styleClass="w-full" />
+                <label for="numeroDui">DUI *</label>
+              </p-floatlabel>
+              @if (formRegister.controls.numeroDui.invalid && formRegister.controls.numeroDui.touched) {
+              <small class="text-sm text-red-500">
+                El DUI es obligatorio.
+              </small>
+              }
+            </div>
             }@else {
-                <p-floatlabel variant="on">
-                    <input pInputText id="numeroCarnet" [formControl]="formRegister.controls.numeroCarnet" autocomplete="off" fluid/>
-                    <label for="numeroCarnet">Carnet</label>
-                </p-floatlabel>
+            <p-floatlabel variant="on">
+              <input pInputText id="numeroCarnet" [formControl]="formRegister.controls.numeroCarnet" autocomplete="off"
+                fluid />
+              <label for="numeroCarnet">Carnet</label>
+            </p-floatlabel>
             }
           </div>
           <div class="flex items-center justify-center">
-                <p-button type="button" label="Continuar" [disabled]="this.formRegister.invalid" (onClick)="guardarPerfilTrainer()"></p-button>
+            <p-button type="button" label="Continuar" [disabled]="this.formRegister.invalid"
+              (onClick)="guardarPerfilTrainer()"></p-button>
           </div>
         </form>
       </div>

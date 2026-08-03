@@ -40,24 +40,37 @@
     </div>
   </div>
   <div class="w-full h-full flex items-center justify-center ">
-    <div class="flex flex-col items-center justify-center w-full h-full mx-10">
+    <div class="flex flex-col items-center justify-center w-full h-full mx-5">
       <div class="w-full">
         <h2 class="text-2xl text-title-primary">Pokémon</h2>
         <p class="text-sm text-sub-title">
             Selecciona 3 Pokémon para que sean parte de tu equipo
         </p>
       </div>
-      <div class="w-full flex flex-col mt-5 bg-emerald-200">
-        <div class="flex flex-col gap-2 my-2 ">
+      <div class="w-full flex flex-col mt-5">
+        <div class="flex flex-col gap-2 my-5 ">
             <div class="w-full">
             <p-iconfield class="w-full">
                 <p-inputicon styleClass="pi pi-search" style="color: #185A7D"/>
-                <input type="text" pInputText placeholder="Buscar por índice, nombre..." class="w-full pokemon-search-input"/>
+                <input type="text" pInputText placeholder="Buscar por índice, nombre..." class="w-full pokemon-search-input" (input)="onFiltro($event)" />
             </p-iconfield>
         </div>
-        <div class="bg-olive-600">
-            
+        <div class="w-full h-full flex items-center justify-center">
+            <cdk-virtual-scroll-viewport class="pokemon-viewport" [itemSize]="160" [minBufferPx]="500" [maxBufferPx]="1000" [appendOnly]="true">
+              <div *cdkVirtualFor="let row of pokeStore.pokemonGrid()" class="pokemon-row flex justify-center gap-5">
+                  @for (pokemon of row; track pokemon.id) {
+                      <app-card-pokemon
+                          [pokemon]="pokemon"
+                          [selected]="pokeStore.isSelected(pokemon.id)"
+                          (pokemonSelected)="pokeStore.togglePokemon($event)">
+                      </app-card-pokemon>
+                  }
+              </div>
+          </cdk-virtual-scroll-viewport>
         </div>
+            <div class="w-full flex justify-center items-center mt-5">
+              <p-button label="Guardar" [disabled]="!pokeStore.puedeContinuar()" (onClick)="guardarTeamPokemons()"></p-button>
+            </div>
         </div>
       </div>
     </div>
