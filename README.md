@@ -1,59 +1,165 @@
-# PokemonTrainer
+# Pokémon Trainer App
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.19.
+Aplicación desarrollada con Angular 19 que permite gestionar el perfil de un entrenador Pokémon.
 
-## Development server
+## Tecnologías utilizadas
 
-To start a local development server, run:
+- Angular 19
+- TypeScript
+- PrimeNG
+- Tailwind CSS
+- RxJS
+- npm
+
+---
+
+# Requisitos
+
+Antes de ejecutar el proyecto asegúrate de tener instalado:
+
+- Node.js 20 o superior
+- npm 10 o superior
+- Angular CLI
+
+Verifica las versiones:
+
+```bash
+node -v
+npm -v
+ng version
+```
+
+Si no tienes Angular CLI instalado:
+
+```bash
+npm install -g @angular/cli
+```
+
+---
+
+# Clonar el proyecto
+
+```bash
+git clone <URL_DEL_REPOSITORIO>
+```
+
+Entrar al proyecto:
+
+```bash
+cd pokemon-trainer-app
+```
+
+---
+
+# Instalar dependencias
+
+Ejecuta:
+
+```bash
+npm install
+```
+
+Este comando descargará todas las dependencias definidas en el archivo `package.json`.
+
+---
+
+# Configuración del entorno
+
+Verifica que exista la carpeta:
+
+```
+src/environments/
+```
+
+con los archivos:
+
+```
+environment.ts
+environment.development.ts
+```
+
+Si la aplicación consume una API, configura la URL correspondiente en el archivo del entorno.
+
+Ejemplo:
+
+```ts
+export const environment = {
+  production: false,
+  apiUrl: 'http://localhost:8080/api/v1'
+};
+```
+
+---
+
+# Ejecutar la aplicación
+
+Inicia el servidor de desarrollo:
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+o
 
 ```bash
-ng generate component component-name
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+La aplicación estará disponible en:
 
-```bash
-ng generate --help
+```
+http://localhost:4200
 ```
 
-## Building
+---
 
-To build the project run:
+# Compilar para producción
 
 ```bash
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Los archivos generados estarán en:
 
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
+```
+dist/
 ```
 
-## Running end-to-end tests
+---
 
-For end-to-end (e2e) testing, run:
+# Estructura principal
 
-```bash
-ng e2e
+```
+src/
+│
+├── app/
+│   ├── core/
+│   ├── shared/
+│   ├── pages/
+│   ├── services/
+│   ├── models/
+│   └── components/
+│
+├── assets/
+├── environments/
+└── styles.css
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+---
 
-## Additional Resources
+# Scripts disponibles
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+| Comando | Descripción |
+|----------|-------------|
+| `npm install` | Instala las dependencias |
+| `npm start` | Ejecuta la aplicación |
+| `ng serve` | Inicia el servidor de desarrollo |
+| `ng build` | Genera la versión de producción |
+
+---
+
+# Notas
+
+- La aplicación se ejecuta por defecto en el puerto **4200**.
+- Si existe un backend, este debe estar ejecutándose para que las funcionalidades que consumen la API funcionen correctamente.
+- En caso de modificar las variables de entorno, reinicia el servidor de Angular.
