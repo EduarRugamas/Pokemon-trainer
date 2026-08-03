@@ -1,0 +1,16 @@
+<div class="relative flex h-24 w-52 items-end justify-center rounded-2xl bg-[#F2F2F2] shadow-xl" 
+    [class.scale-105]="selected()"
+    [class.ring-4]="selected()"
+    [class.ring-yellow-400]="selected()"
+    (click)="seleccionar()">
+
+    <div>
+          <img [src]="pokemon().pokemon_img" [alt]="pokemon().name" class="absolute -top-12 left-1/2 h-24 w-24 -translate-x-1/2 object-contain transition-transform duration-300 hover:scale-110" />
+    </div>
+
+    <div class="mb-4 flex w-[85%] items-center justify-center gap-3 rounded-full bg-title-primary text-white">
+        <span class="font-extrabold">{{pokemonNumber()}}</span>
+        <span class="font-bold">{{pokemon().name}}</span>
+    </div>
+
+</div>
