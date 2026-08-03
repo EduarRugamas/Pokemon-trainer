@@ -14,8 +14,23 @@ export const routes: Routes = [
         canActivate: [authGuard],
         children: [
             {
-                path: 'register-trainer',
-                loadComponent: () => import('./pages/register-trainer/register-trainer.component').then(it => it.RegisterTrainerComponent)
+                path: 'register',
+                loadComponent: () => import('./pages/register-trainer/register-trainer.component').then(it => it.RegisterTrainerComponent),
+                children: [
+                     {
+                        path: '',
+                        pathMatch: 'full',
+                        redirectTo: 'trainer'
+                    },
+                    {
+                        path: 'trainer',
+                        loadComponent: () => import('./components/profile-trainer/profile-trainer.component').then(it => it.ProfileTrainerComponent)
+                    },
+                    {
+                        path: 'pokemon',
+                        loadComponent: () => import('./components/profile-pokemon/profile-pokemon.component').then(it => it.ProfilePokemonComponent)
+                    },
+                ]
             },
             {
                 path: 'poke-home',
